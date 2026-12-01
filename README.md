@@ -38,4 +38,18 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000>. The `backend/` directory contains Java type
-skeletons only; no backend framework or server-side functionality is configured yet.
+skeletons; no backend framework or server-side functionality is configured yet.
+
+## Java backend checks
+
+The repository root Maven project includes the backend module. The backend uses
+Java 21. Run its unit tests and verification from the repository root:
+
+```sh
+mvn --batch-mode clean verify
+```
+
+GitHub Actions runs this check on pushes and pull requests that change backend
+source files, and can also be started manually from the Actions tab. It requires
+the `BookingEnquiry` class to maintain 100% line and branch coverage, and uploads
+the JaCoCo report as a workflow artifact.
